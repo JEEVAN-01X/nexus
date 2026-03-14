@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  body {
+    background: #080808;
+    color: #FFFFFF;
+    font-family: 'Geist', sans-serif;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 0px; }
+  select option { background: #141414; color: #fff; }
+}
+
+:root {
+  --bg:       #080808;
+  --s1:       #111111;
+  --s2:       #181818;
+  --s3:       #202020;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --t1:       #FFFFFF;
+  --t2:       rgba(255,255,255,0.55);
+  --t3:       rgba(255,255,255,0.25);
+  --accent:   #FFFFFF;
+  --green:    #00D46A;
+  --red:      #FF4444;
+  --amber:    #FFB800;
+}
+
+@layer components {
+  .btn-primary {
+    background: #FFFFFF;
+    color: #000000;
+    font-family: 'Geist', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary:hover { background: #E8E8E8; }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    background: var(--s2);
+    color: var(--t2);
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-ghost:hover { background: var(--s3); color: var(--t1); border-color: var(--border2); }
+  .btn-ghost:active { transform: scale(0.97); }
+
+  .card {
+    background: var(--s1);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .card-hover {
+    background: var(--s1);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .card-hover:hover {
+    background: var(--s2);
+    border-color: var(--border2);
+  }
+  .card-hover:active { transform: scale(0.99); }
+
+  .input {
+    background: var(--s2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #fff;
+    font-size: 15px;
+    font-family: 'Geist', sans-serif;
+    outline: none;
+    width: 100%;
+    transition: all 0.15s;
+    letter-spacing: -0.01em;
+  }
+  .input::placeholder { color: var(--t3); }
+  .input:focus { border-color: var(--border2); background: var(--s3); }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: -0.01em;
+  }
+
+  .pill {
+    white-space: nowrap;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 99px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--t3);
+    transition: all 0.15s;
+    letter-spacing: -0.01em;
+  }
+  .pill.active { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+  .pill.inactive:hover { border-color: var(--border2); color: var(--t2); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-up  { animation: fadeUp 0.3s cubic-bezier(0.16,1,0.3,1) forwards; }
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.10s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.20s; opacity: 0; }
+
+.skeleton {
+  background: linear-gradient(90deg, #111 25%, #1a1a1a 50%, #111 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 16px;
+}
